@@ -1,33 +1,33 @@
 {
-  "trained_at": "2026-12-09T22:11:06",
+  "trained_at": "2026-12-09T22:41:58",
   "dataset_rows": 1500,
   "selected_model": "Gradient Boosting",
   "test_metrics_amd": {
-    "mae_amd": 47190.92,
-    "rmse_amd": 66773.77,
-    "r2": 0.954,
-    "sigma_log": 0.0957
+    "mae_amd": 48571.52,
+    "rmse_amd": 68071.3,
+    "r2": 0.9522,
+    "sigma_log": 0.1001
   },
   "cv_benchmark": {
     "Ridge Regression": {
-      "cv_log_mae": 0.0912,
-      "cv_log_rmse": 0.1147,
-      "cv_r2": 0.9463
+      "cv_log_mae": 0.0938,
+      "cv_log_rmse": 0.1215,
+      "cv_r2": 0.9406
     },
     "Random Forest": {
-      "cv_log_mae": 0.0878,
-      "cv_log_rmse": 0.1125,
-      "cv_r2": 0.9485
+      "cv_log_mae": 0.0906,
+      "cv_log_rmse": 0.1195,
+      "cv_r2": 0.9426
     },
     "Gradient Boosting": {
-      "cv_log_mae": 0.0718,
-      "cv_log_rmse": 0.0906,
-      "cv_r2": 0.9665
+      "cv_log_mae": 0.0756,
+      "cv_log_rmse": 0.0992,
+      "cv_r2": 0.9602
     },
     "HistGradient Boosting": {
-      "cv_log_mae": 0.0732,
-      "cv_log_rmse": 0.0941,
-      "cv_r2": 0.9639
+      "cv_log_mae": 0.0765,
+      "cv_log_rmse": 0.1027,
+      "cv_r2": 0.9574
     }
   }
 }
