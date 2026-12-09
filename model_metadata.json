@@ -1,0 +1,33 @@
+{
+  "trained_at": "2026-12-09T22:11:06",
+  "dataset_rows": 1500,
+  "selected_model": "Gradient Boosting",
+  "test_metrics_amd": {
+    "mae_amd": 47190.92,
+    "rmse_amd": 66773.77,
+    "r2": 0.954,
+    "sigma_log": 0.0957
+  },
+  "cv_benchmark": {
+    "Ridge Regression": {
+      "cv_log_mae": 0.0912,
+      "cv_log_rmse": 0.1147,
+      "cv_r2": 0.9463
+    },
+    "Random Forest": {
+      "cv_log_mae": 0.0878,
+      "cv_log_rmse": 0.1125,
+      "cv_r2": 0.9485
+    },
+    "Gradient Boosting": {
+      "cv_log_mae": 0.0718,
+      "cv_log_rmse": 0.0906,
+      "cv_r2": 0.9665
+    },
+    "HistGradient Boosting": {
+      "cv_log_mae": 0.0732,
+      "cv_log_rmse": 0.0941,
+      "cv_r2": 0.9639
+    }
+  }
+}

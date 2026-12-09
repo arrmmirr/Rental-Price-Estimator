@@ -1,18 +1,26 @@
 import sqlite3
 import datetime
+from generate_data import generate_mock_listings
 
 DB_NAME = "listings.db"
 
-def init_db():
+
+def init_db(reset: bool = False):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
+    if reset:
+        cursor.execute("DROP TABLE IF EXISTS web_listings")
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS web_listings (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            district TEXT,
             latitude REAL,
             longitude REAL,
             area_sqm REAL,
             rooms INTEGER,
+            floor INTEGER,
+            total_floors INTEGER,
+            building_type TEXT,
             is_renovated INTEGER,
             price_amd REAL,
             is_active INTEGER,
@@ -22,36 +30,35 @@ def init_db():
     conn.commit()
     conn.close()
 
-def harvest_weekly_listings():
-    """Simulates harvesting new regional listings and pruning obsolete inventory."""
-    init_db()
+
+def harvest_weekly_listings(seed_count: int = 1500):
+    init_db(reset=True)
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
-    
+
     now = datetime.datetime.now()
-    now_str = now.isoformat() # Convert to standard ISO string to fix Python 3.12+ warning
-    
-    # Mocking freshly scraped listings
-    mock_scraped = [
-        (40.1780, 44.5130, 70, 2, 1, 450000, 1, now_str),
-        (40.1950, 44.4920, 50, 1, 0, 220000, 1, now_str),
-        (40.1830, 44.5270, 110, 3, 1, 720000, 1, now_str)
+    now_str = now.isoformat()
+
+    df = generate_mock_listings(num_samples=seed_count, seed=42)
+    df["is_active"] = 1
+    df["last_harvested"] = now_str
+
+    cols = [
+        "district", "latitude", "longitude", "area_sqm", "rooms",
+        "floor", "total_floors", "building_type", "is_renovated",
+        "price_amd", "is_active", "last_harvested",
     ]
-    
-    cursor.executemany("""
-        INSERT INTO web_listings 
-        (latitude, longitude, area_sqm, rooms, is_renovated, price_amd, is_active, last_harvested)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    """, mock_scraped)
-    
-    # Clear / flag obsolete inventory older than 30 days
+    df[cols].to_sql("web_listings", conn, if_exists="append", index=False)
+
     threshold_str = (now - datetime.timedelta(days=30)).isoformat()
     cursor.execute("UPDATE web_listings SET is_active = 0 WHERE last_harvested < ?", (threshold_str,))
-    
+
+    active_count = cursor.execute("SELECT COUNT(*) FROM web_listings WHERE is_active = 1").fetchone()[0]
     conn.commit()
     conn.close()
-    
-    print(f"[{now.strftime('%Y-%m-%d %H:%M:%S')}] Harvest completed clean without warnings.")
+
+    print(f"[{now.strftime('%Y-%m-%d %H:%M:%S')}] Harvest completed: {active_count} active listings stored in '{DB_NAME}'.")
+
 
 if __name__ == "__main__":
-    harvest_weekly_listings()
+    harvest_weekly_listings(1500)
