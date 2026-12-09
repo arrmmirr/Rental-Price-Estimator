@@ -1,5 +1,9 @@
 # Yerevan Rental Housing Market Fair-Price Estimator
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://appapppy-5idnczyhduawfcpw5p8rqc.streamlit.app/)
+
+**Live Interactive Demo:** [https://appapppy-5idnczyhduawfcpw5p8rqc.streamlit.app/](https://appapppy-5idnczyhduawfcpw5p8rqc.streamlit.app/)
+
 An end-to-end Machine Learning valuation and anomaly-detection pipeline for Yerevan residential rentals. The system ingests apartment listings into SQLite, computes geodesic distances to key municipal landmarks, benchmarks regression models in log-currency space, and serves real-time valuations with proportional +/- 2 sigma fraud/overpricing alerts via FastAPI and Streamlit.
 
 ## Architecture Overview
