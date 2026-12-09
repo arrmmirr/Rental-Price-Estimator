@@ -1,3 +1,4 @@
+import os
 import json
 import joblib
 import numpy as np
@@ -23,6 +24,12 @@ DISTRICT_PRESETS = {
 
 @st.cache_resource
 def load_artifacts():
+    if not os.path.exists("fair_price_model.joblib") or not os.path.exists("model_metadata.json"):
+        import scraper_cron
+        import train_model
+        scraper_cron.harvest_weekly_listings(1500)
+        train_model.main()
+
     payload = joblib.load("fair_price_model.joblib")
     with open("model_metadata.json", "r") as f:
         metadata = json.load(f)
