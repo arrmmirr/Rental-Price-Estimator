@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+scikit-learn
+pandas
+numpy
+joblib
+geopy
+pydantic
+streamlit>=1.42,<2
+pytest
+httpx
+folium>=0.19,<2
+streamlit-folium>=0.25,<1
