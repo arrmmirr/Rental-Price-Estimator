@@ -24,8 +24,8 @@ DISTRICT_PRESETS = {
     "Shengavit": (40.1480, 44.4920),
 }
 
-# Set this to 3 to require three quick clicks at the same spot.
-CLICKS_REQUIRED = 1
+
+CLICKS_REQUIRED = 3
 LAT_MIN, LAT_MAX = 40.10, 40.25
 LON_MIN, LON_MAX = 44.40, 44.60
 
